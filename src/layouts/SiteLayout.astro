@@ -1,5 +1,6 @@
 ---
 import Intro from "../components/Intro.astro";
+import Navbar from "../components/Navbar.astro";
 import type { BoundSection } from "../utils/bindSection";
 
 interface Props {
@@ -20,7 +21,7 @@ const {sections} = Astro.props;
 	</head>
 	<body>
 		<header>
-			<nav></nav>
+			<Navbar refs={sections.map((s) => s.ref)} />
 		</header>
 		<main>
 			<Intro/>
