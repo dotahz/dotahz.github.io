@@ -1,0 +1,26 @@
+---
+import portrait from '../assets/portrait.txt?raw'
+
+const art = portrait.trimEnd()
+const cols = Math.max(...art.split('\n').map((line) => line.length))
+---
+<pre  class="portrait"
+      style={`--cols: ${cols}`} 
+      role="img"
+      aria-label="ASCII styled portrait">{art}
+</pre>
+<style>
+    .portrait {
+        --width: 30rem;
+        --fs: round(down, calc(var(--width) / (var(--cols) * 0.6)), 1px);
+        font-size: var(--fs);
+        line-height: round(calc(var(--fs) * 1.2), 1px);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        margin: 0;
+        letter-spacing: 0;
+        font-variant-ligatures: none;
+        text-rendering: geometricPrecision;
+        color: color-mix(in srgb, CanvasText 90%, Canvas);
+        -webkit-text-size-adjust: none;
+    }
+</style>

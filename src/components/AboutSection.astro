@@ -1,10 +1,52 @@
 ---
 import Section from "./base/Section.astro";
+import Portrait from "./Portrait.astro";
 const {sectionId, title} = Astro.props
 ---
 <Section sectionId={sectionId} title={title}>
-    <img> 
-    <p>
-        About me
-    </p>
+    <div class="about">
+        <Portrait />
+        <div class="about-text">
+            <h3>Bio</h3>
+            <p>
+                Software engineer experienced in building secure, highly available enterprise systems 
+                for cloud and financial services.
+            </p>
+            <h3>Education</h3>
+            <p class="school">University of Michigan, Ann Arbor, MI</p>
+            <ul class="degrees">
+                <li>M.S. Computer Science and Engineering, 2026</li>
+                <li>B.S. Computer Science & B.A. Business Admin., 2024</li>
+            </ul>
+        </div>
+    </div>
 </Section>
+
+<style>
+    .about {
+        --portrait-width: 12rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 1.5rem 2rem;
+    }
+    .about-text {
+        flex: 1 1 20rem;
+        max-width: 60ch;
+    }
+    .about-text h3 {
+        margin: 1.5rem 0 0.5rem;
+    }
+    .about-text h3:first-child {
+        margin-top: 0;
+    }
+    .about-text p {
+        margin: 0;
+        text-wrap: pretty;
+    }
+    .degrees {
+        margin: 0.25rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+</style>
