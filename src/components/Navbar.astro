@@ -6,7 +6,7 @@ interface Props {
 }
 const {refs} = Astro.props;
 ---
-<nav>
+<nav aria-label="primary">
     <ul>
         <li>
             <a href="#">Home</a>
@@ -19,11 +19,26 @@ const {refs} = Astro.props;
     </ul>
 </nav>
 
+
 <style>
-    nav ul {
+    ul {
         display: flex;
-        list-style-type: none;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
         margin: 0;
         padding: 0;
+        list-style: none;
+    }
+    a {
+        color: LinkText;
+        text-decoration: none;
+    }
+    a:hover,
+    a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+    a:active {
+        color: ActiveText;
     }
 </style>
