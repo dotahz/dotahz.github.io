@@ -1,26 +1,42 @@
 ---
-import portrait from '../assets/portrait.txt?raw'
+import lightPortrait from '../assets/portrait.txt?raw'
+import darkPortrait from '../assets/portrait-inverted.txt?raw'
 
-const art = portrait.trimEnd()
-const cols = Math.max(...art.split('\n').map((line) => line.length))
+const light = lightPortrait.trimEnd()
+const dark = darkPortrait.trimEnd()
+const colsOf = (art) => Math.max(...art.split('\n').map((line) => line.length))
 ---
-<pre  class="portrait"
-      style={`--cols: ${cols}`} 
+<pre  class="portrait light"
+      style={`--cols: ${colsOf(light)}`}
       role="img"
-      aria-label="ASCII styled portrait">{art}
-</pre>
+      aria-label="ASCII styled portrait">{light}</pre>
+<pre  class="portrait dark"
+      style={`--cols: ${colsOf(dark)}`}
+      role="img"
+      aria-label="ASCII styled portrait">{dark}</pre>
 <style>
-    .portrait {
-        --width: 30rem;
-        --fs: round(down, calc(var(--width) / (var(--cols) * 0.6)), 1px);
-        font-size: var(--fs);
-        line-height: round(calc(var(--fs) * 1.2), 1px);
-        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        margin: 0;
-        letter-spacing: 0;
-        font-variant-ligatures: none;
-        text-rendering: geometricPrecision;
-        color: color-mix(in srgb, CanvasText 90%, Canvas);
-        -webkit-text-size-adjust: none;
-    }
+  .portrait {
+      --width: 30rem;
+      --fs: round(down, calc(var(--width) / (var(--cols) * 0.6)), 1px);
+      font-size: var(--fs);
+      line-height: round(calc(var(--fs) * 1.2), 1px);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      margin: 0;
+      letter-spacing: 0;
+      font-variant-ligatures: none;
+      text-rendering: geometricPrecision;
+      color: color-mix(in srgb, CanvasText 90%, Canvas);
+      -webkit-text-size-adjust: none;
+  }
+  .dark {
+      display: none;
+  }
+  /* OS prefers dark and visitor hasn't forced light */
+  @media (prefers-color-scheme: dark) {
+      :global(:root:not([data-theme="light"])) .light { display: none; }
+      :global(:root:not([data-theme="light"])) .dark  { display: block; }
+  }
+  /* visitor forced dark */
+  :global(:root[data-theme="dark"]) .light { display: none; }
+  :global(:root[data-theme="dark"]) .dark  { display: block; }
 </style>
