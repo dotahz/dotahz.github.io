@@ -1,11 +1,11 @@
 ---
 interface Props {
   sectionId: string;
-  title: string;
+  title?: string;
 }
 const { sectionId, title } = Astro.props;
 ---
 <section id={sectionId}>
-  <h2>{title}</h2>
+  {title && <h2>{title}</h2>}
   <slot />
 </section>

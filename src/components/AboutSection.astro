@@ -1,28 +1,38 @@
 ---
 import Section from "./base/Section.astro";
 import Portrait from "./Portrait.astro";
-const {sectionId, title} = Astro.props
+import SocialLinks from "./SocialLinks.astro";
+const {sectionId} = Astro.props
 ---
-<Section sectionId={sectionId} title={title}>
-    <div class="about">
-        <Portrait />
-        <div class="about-text">
-            <h3>Bio</h3>
-            <p>
-                Software engineer experienced in building secure, highly available enterprise systems 
-                for cloud and financial services.
-            </p>
-            <h3>Education</h3>
-            <p class="school">University of Michigan, Ann Arbor, MI</p>
-            <ul class="degrees">
-                <li>M.S. Computer Science and Engineering, 2026</li>
-                <li>B.S. Computer Science & B.A. Business Admin., 2024</li>
-            </ul>
+<Section sectionId={sectionId}>
+    <div class="flex-vertical">
+        <div class="about">
+            <Portrait />
+            <div class="about-text">
+                <h3>Bio</h3>
+                <p>
+                    Software engineer experienced in building secure, highly available enterprise systems 
+                    for cloud and financial services.
+                </p>
+                <h3>Education</h3>
+                <p class="school">University of Michigan, Ann Arbor, MI</p>
+                <ul class="degrees">
+                    <li>M.S. Computer Science and Engineering, 2026</li>
+                    <li>B.S. Computer Science & B.A. Business Admin., 2024</li>
+                </ul>
+            </div>
         </div>
+        <SocialLinks />
+        United States
     </div>
 </Section>
 
 <style>
+    .flex-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
     .about {
         --portrait-width: 12rem;
         display: flex;

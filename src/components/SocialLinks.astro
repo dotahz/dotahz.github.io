@@ -1,0 +1,101 @@
+---
+import GhSvg from '../assets/gh.svg'
+import InSvg from '../assets/in.svg'
+import CvSvg from '../assets/cv.svg'
+---    
+<ul class="links">
+    <li>
+        <a  class="icon"
+            href="https://github.com/dotahz"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile (new tab)">
+            <GhSvg />
+        </a>
+    </li>
+    <li>
+        <a  class="icon"
+            href="https://www.linkedin.com/in/azhang315"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn Profile (new tab)">
+            <InSvg />
+        </a>
+    </li>
+    <li>
+        <button type="button"
+                class="icon cv-trigger"
+                popovertarget="cv"
+                aria-label="How to get my CV">
+            <CvSvg />
+        </button>
+        <div id="cv" popover class="cv-popover">
+            <!-- <span aria-hidden="true">&rsaquo;&nbsp;</span> -->
+            Reach <a href="mailto:dotahz@protonmail.com">dotahz@protonmail.com</a> for an updated CV.
+        </div>
+    </li>
+</ul>
+
+<style>
+    .intro {
+        padding: 1rem 0 2rem 0;
+    }
+    .links {
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: LinkText;
+        cursor: pointer;
+    }
+    .icon :global(svg) {
+        width: 100%;
+        height: 100%;
+    }
+    .icon:active {
+        color: ActiveText;
+    }
+    .icon:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+    }
+    .cv-trigger {
+        anchor-name: --cv;
+    }
+    .cv-trigger:has(+ .cv-popover:popover-open) {
+        opacity: 0.5;
+        transform: none;
+    }
+    .cv-popover {
+        position-anchor: --cv;
+        position-try-fallbacks: flip-inline;
+        inset: auto;
+        top: anchor(center);
+        left: anchor(right);
+        translate: 0 -50%;
+        margin: 0 0 0 0.5rem;
+
+        max-width: min(22rem, calc(100vw - 2rem));
+        padding: 0.5rem 0.75rem;
+        border: 0;
+        background: Canvas;
+        color: CanvasText;
+        font-size: 0.875rem;
+        line-height: 1.4;
+        text-wrap: balance;
+    }
+    .cv-popover a {
+        white-space: nowrap;
+    }
+</style>
